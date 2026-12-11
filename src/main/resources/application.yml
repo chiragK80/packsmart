@@ -1,0 +1,26 @@
+server:
+  port: ${PORT:8080}
+
+packsmart:
+  data:
+    # New foods profiled by the AI are saved here (created automatically) and loaded again at every start.
+    learned-file: ${PACKSMART_LEARNED_FILE:data/learned-foods.json}
+    # Also append newly learned foods to the curated catalogue JSON when running from the project workspace.
+    catalogue-file: ${PACKSMART_CATALOGUE_FILE:src/main/resources/data/commodities.json}
+  llm:
+    # AI provider: gemini (default) or anthropic. Leave the key empty to run in offline rule-based mode.
+    provider: ${PACKSMART_LLM_PROVIDER:gemini}
+    timeout-seconds: 45
+    # Start the AI second opinion in the background after each recommendation (faster, uses 1 extra AI call).
+    # Set PACKSMART_PREFETCH=false if you hit rate limits (429).
+    prefetch-second-opinion: ${PACKSMART_PREFETCH:true}
+    gemini:
+      api-key: ${GEMINI_API_KEY:}
+      model: ${GEMINI_MODEL:gemini-3.5-flash-lite}
+      base-url: https://generativelanguage.googleapis.com/v1beta/models
+      # How much the model thinks before answering: MINIMAL (fastest), LOW, MEDIUM, HIGH. Empty = model default.
+      thinking-level: ${GEMINI_THINKING_LEVEL:MINIMAL}
+    anthropic:
+      api-key: ${ANTHROPIC_API_KEY:}
+      model: ${ANTHROPIC_MODEL:claude-haiku-5-5}
+      url: https://api.anthropic.com/v1/messages

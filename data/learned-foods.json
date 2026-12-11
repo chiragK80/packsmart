@@ -1,0 +1,16 @@
+[ {
+  "name" : "Puran poli",
+  "category" : "Sweets",
+  "oxygenSensitivity" : 5.0,
+  "moistureSensitivity" : 7.0,
+  "lightSensitivity" : 3.0,
+  "respiration" : 0.0,
+  "fragility" : 6.0,
+  "requiredHeatC" : 0.0,
+  "frozen" : false,
+  "liquid" : false,
+  "typicalShelfLifeDays" : 3,
+  "aliases" : [ ],
+  "tip" : null,
+  "aiInferred" : true
+} ]
